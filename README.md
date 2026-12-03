@@ -151,14 +151,19 @@ The CSV files contain the individual experiment results and summary statistics. 
 ├── README.md
 ├── requirements.txt
 │
-└── results/
-    ├── resource_allocation.png
-    ├── throughput_comparison.png
-    ├── fairness_comparison.png
-    ├── extended_validation_results.csv
-    ├── extended_validation_summary.csv
-    ├── extended_validation_throughput.png
-    └── extended_validation_fairness.png
+├── resource_allocation.png
+├── throughput_comparison.png
+├── fairness_comparison.png
+│
+├── validation_results.csv
+├── validation_summary.csv
+├── validation_throughput.png
+├── validation_fairness.png
+│
+├── extended_validation_results.csv
+├── extended_validation_summary.csv
+├── extended_validation_throughput.png
+└── extended_validation_fairness.png
 ```
 
 ## Limitations
