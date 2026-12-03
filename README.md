@@ -1,165 +1,189 @@
-5G RAN Resource Allocation Simulator
+# 5G RAN Resource Allocation Simulator
 
-Project Overview
+## Project Overview
 
-This project implements a simplified 5G-style Radio Access Network (RAN) resource allocation simulator using Python. It compares two scheduling algorithms: Round Robin (RR) and Proportional Fair (PF).
+This project implements a simplified 5G Radio Access Network (RAN) resource allocation simulator using Python. It compares two scheduling algorithms — **Round Robin (RR)** and **Proportional Fair (PF)** — in terms of cumulative rate performance and user fairness.
 
-The simulation considers multiple users, time-varying wireless channel conditions and available Resource Blocks (RBs). The objective is to evaluate how different scheduling strategies affect aggregate throughput and user fairness.
+The simulation models multiple users sharing available Resource Blocks (RBs) over several time slots under randomly varying channel conditions.
 
-Objectives
+The main objective is to understand how different scheduling strategies allocate radio resources and balance system performance with fairness among users.
 
-Model time-varying wireless channel conditions.
+## Objectives
 
-Implement Round Robin resource allocation.
+- Simulate a simplified multi-user wireless communication environment.
+- Generate random channel variations using an exponential fading model.
+- Implement Round Robin and Proportional Fair scheduling algorithms.
+- Compare cumulative rate performance and Jain's Fairness Index.
+- Evaluate performance across multiple random channel realisations.
+- Visualise and analyse the simulation results.
 
-Implement Proportional Fair scheduling.
+## Technologies Used
 
-Compare resource block allocation among multiple users.
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Google Colab
+- GitHub
 
-Evaluate aggregate throughput and fairness using Jain's Fairness Index.
+## Simulation Parameters
 
-Technologies Used
+| Parameter | Value |
+|---|---:|
+| Number of users | 10 |
+| Number of Resource Blocks | 50 |
+| Number of time slots | 1000 |
+| Channel quality range | 0.5–2.0 |
+| Channel fading model | Exponential distribution |
+| Validation experiments | 30 random seeds |
 
-Python
+## Methodology
 
-NumPy
+### 1. Channel Modelling
 
-Pandas
+An exponential fading model is used to represent variations in wireless channel conditions.
 
-Matplotlib
+The channel quality of each user is multiplied by a randomly generated fading value to calculate the Signal-to-Noise Ratio (SNR).
 
-Google Colab
+The achievable rate is represented using the Shannon capacity expression:
 
-Simulation Parameters
+\[
+R = \log_2(1+SNR)
+\]
 
-Parameter
+This provides an abstract spectral-efficiency value in bits/s/Hz for each user, time slot and Resource Block.
 
-Value
+### 2. Round Robin Scheduling
 
-Number of users
+Round Robin is a simple scheduling algorithm that allocates Resource Blocks to users in a cyclic order.
 
-10
+Each user receives a fair share of resources when the allocation is evenly divisible, without considering variations in channel quality.
 
-Number of resource blocks
+### 3. Proportional Fair Scheduling
 
-50
+Proportional Fair scheduling considers both the instantaneous achievable rate and the user's average throughput.
 
-Number of time slots
+The scheduling metric is:
 
-1000
+\[
+PF_k = \frac{R_k}{T_k}
+\]
 
-Channel model
+where:
 
-Exponential fading
+- \(R_k\) is the instantaneous achievable rate of user \(k\).
+- \(T_k\) is the user's average throughput.
 
-Scheduling algorithms
+The user with the highest PF metric is selected for each Resource Block.
 
-RR and PF
+This implementation uses a simplified PF-style scheduling approach with average throughput updated at the end of each time slot.
 
-Methodology
+### 4. Performance Evaluation
 
-1. Channel Modelling
+The two scheduling algorithms are compared using:
 
-Time-varying channel conditions are generated using an exponential fading model. The signal-to-noise ratio is used to calculate an abstract spectral-efficiency value using:
+**Cumulative Rate Score**
 
-Rate = log2(1 + SNR)
+The sum of the achievable rate values accumulated across users, time slots and allocated Resource Blocks. This is an abstract simulation score, not actual measured throughput in Mbps.
 
-2. Round Robin Scheduling
+**Jain's Fairness Index**
 
-Round Robin allocates resource blocks to users in a cyclic order, providing equal resource block allocation.
+Jain's Fairness Index measures how evenly the resources or performance are distributed among users.
 
-3. Proportional Fair Scheduling
+\[
+J(x)=\frac{(\sum_{i=1}^{n}x_i)^2}{n\sum_{i=1}^{n}x_i^2}
+\]
 
-Proportional Fair scheduling considers instantaneous achievable rate relative to the user's average past throughput. This balances system throughput and user fairness.
+The index ranges from 0 to 1. A value closer to 1 indicates more equal distribution.
 
-Performance Evaluation
+## Simulation Results
 
-The algorithms are compared using:
+### Initial Simulation
 
-Resource Block Allocation
+The initial simulation showed that Proportional Fair scheduling achieved a higher cumulative rate score and a slightly higher fairness index than Round Robin scheduling.
 
-Aggregate Throughput
+### 30-Seed Validation
 
-Jain's Fairness Index
+To evaluate consistency, the simulation was repeated using **30 different random seeds**, generating 30 independent random channel realisations under the same simulation settings.
 
-Jain's Fairness Index is calculated as:
+The mean and standard deviation of the results were calculated.
 
-J = (sum(x)^2) / (N * sum(x^2))
+| Performance Metric | Round Robin | Proportional Fair |
+|---|---:|---:|
+| Mean cumulative rate score | 48,455.75 | 104,501.07 |
+| Standard deviation | 152.62 | 96.14 |
+| Mean Jain's Fairness Index | 0.9340 | 0.9472 |
+| Fairness standard deviation | 0.0011 | 0.0005 |
 
-where x represents the achieved throughput of each user and N is the number of users.
+### Key Observations
 
-Simulation Results
+- Proportional Fair achieved an average cumulative rate score approximately **115.66% higher** than Round Robin in these experiments.
+- Proportional Fair achieved a higher cumulative rate score in all 30 experiments.
+- Proportional Fair also achieved a higher Jain's Fairness Index in all 30 experiments.
+- The mean fairness index increased from 0.9340 to 0.9472.
+- The results showed relatively low variation across the 30 random channel realisations.
 
-Both scheduling algorithms were evaluated across five different random channel realizations using seeds 1–5.
+These observations apply to the channel model and simulation parameters used in this project; they should not be interpreted as a guarantee of performance in every real-world wireless network.
 
-Average Performance
+## Visual Results
 
-Metric
+The following graphs are available in the `results/` directory:
 
-Round Robin
+### Initial Simulation
+- `resource_allocation.png`
+- `throughput_comparison.png`
+- `fairness_comparison.png`
 
-Proportional Fair
+### 30-Seed Validation
+- `extended_validation_results.csv`
+- `extended_validation_summary.csv`
+- `extended_validation_throughput.png`
+- `extended_validation_fairness.png`
 
-Mean cumulative rate score
+The CSV files contain the individual experiment results and summary statistics. The graphs provide visual comparisons of the scheduling algorithms.
 
-48,458.15
+## Project Structure
 
-104,552.91
+```text
+5G-RAN-Resource-Allocation-Simulator/
+│
+├── 5G_RAN_Resource_Allocation_Simulator.ipynb
+├── README.md
+├── requirements.txt
+│
+└── results/
+    ├── resource_allocation.png
+    ├── throughput_comparison.png
+    ├── fairness_comparison.png
+    ├── extended_validation_results.csv
+    ├── extended_validation_summary.csv
+    ├── extended_validation_throughput.png
+    └── extended_validation_fairness.png
+```
 
-Standard deviation
+## Limitations
 
-173.13
+- This is an educational simulation and not a complete 5G or 3GPP-compliant RAN implementation.
+- The channel model uses simplified exponential fading.
+- The PF scheduler is a simplified implementation.
+- The cumulative rate score is not actual network throughput in Mbps.
+- The validation evaluates random channel realisations under fixed simulation settings; it does not cover every possible network condition.
 
-128.18
+## Future Enhancements
 
-Mean Jain's Fairness Index
+- Evaluate scheduler performance with different numbers of users.
+- Investigate different channel conditions and fading models.
+- Study the impact of varying the number of Resource Blocks.
+- Explore QoS-aware and latency-aware resource allocation.
+- Investigate machine learning-based resource allocation techniques.
 
-0.9346
+## Conclusion
 
-0.9476
+This project provided a practical understanding of radio resource allocation in a simplified multi-user wireless communication environment.
 
-Fairness standard deviation
+By implementing and comparing Round Robin and Proportional Fair scheduling, the simulation demonstrated the importance of considering both achievable rate and user fairness when allocating radio resources.
 
-0.0012
+The 30-seed validation provided additional evidence that the observed results were consistent across multiple random channel realisations under the selected simulation settings.
 
-0.0006
+The project also provides a foundation for exploring more advanced resource allocation strategies relevant to 5G and emerging 6G wireless communication systems.
 
-Proportional Fair achieved an average cumulative rate score improvement of approximately 115.76% over Round Robin across the five experiments. It also achieved a higher average Jain's Fairness Index.
-
-Validation Graphs
-
-Average Throughput Across Five Seeds
-
-
-
-Average Fairness Across Five Seeds
-
-
-
-Validation Data
-
-results/validation_results.csv – Individual results for all five random seeds.
-
-results/validation_summary.csv – Mean and standard deviation of the performance metrics.
-
-Note: These are results from a simplified educational 5G-style scheduling model. The cumulative rate score is a simulated metric, not measured throughput in Mbps.
-
-Conclusion
-
-The simulation demonstrates the impact of scheduling algorithms on resource allocation, aggregate throughput and user fairness in a multi-user wireless communication environment.
-
-The results highlight the benefits of channel-aware Proportional Fair scheduling compared with conventional Round Robin allocation.
-
-Scope and Limitations
-
-This is an educational, simplified 5G-style scheduling model. It does not implement the complete 3GPP 5G NR physical layer, MAC scheduler or standard-compliant radio procedures. The reported throughput values are simulated aggregate spectral-efficiency values, not measured Mbps.
-
-Future Enhancements
-
-Evaluate different user densities and resource block configurations.
-
-Study the impact of different channel conditions.
-
-Compare additional scheduling algorithms.
-
-Investigate machine learning-based radio resource allocation.
