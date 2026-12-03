@@ -90,39 +90,59 @@ where x represents the achieved throughput of each user and N is the number of u
 
 Simulation Results
 
+Both scheduling algorithms were evaluated across five different random channel realizations using seeds 1–5.
+
+Average Performance
+
 Metric
 
 Round Robin
 
 Proportional Fair
 
-Aggregate throughput
+Mean cumulative rate score
 
-48261.12
+48,458.15
 
-104537.91
+104,552.91
 
-Jain's Fairness Index
+Standard deviation
+
+173.13
+
+128.18
+
+Mean Jain's Fairness Index
 
 0.9346
 
-0.9469
+0.9476
 
-In this simulation, Proportional Fair achieved approximately 116.6% higher aggregate throughput than Round Robin, along with a higher Jain's Fairness Index.
+Fairness standard deviation
 
-Performance Graphs
+0.0012
 
-Resource Allocation Comparison
+0.0006
 
+Proportional Fair achieved an average cumulative rate score improvement of approximately 115.76% over Round Robin across the five experiments. It also achieved a higher average Jain's Fairness Index.
 
+Validation Graphs
 
-Throughput Comparison
-
-
-
-Fairness Comparison
+Average Throughput Across Five Seeds
 
 
+
+Average Fairness Across Five Seeds
+
+
+
+Validation Data
+
+results/validation_results.csv – Individual results for all five random seeds.
+
+results/validation_summary.csv – Mean and standard deviation of the performance metrics.
+
+Note: These are results from a simplified educational 5G-style scheduling model. The cumulative rate score is a simulated metric, not measured throughput in Mbps.
 
 Conclusion
 
